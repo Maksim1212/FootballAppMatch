@@ -7,7 +7,7 @@ import retrofit2.http.Query
 interface FootballApi {
     @GET("v4/matches")
     suspend fun getMatches(
-        @Query("competitions") competitions: String = "PL",
+        @Query("competitions") competitions: String = "FL1",
         @Query("dateFrom") dateFrom: String,
         @Query("dateTo") dateTo: String
     ): MatchResponse

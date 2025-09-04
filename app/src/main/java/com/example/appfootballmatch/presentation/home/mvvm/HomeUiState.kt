@@ -1,4 +1,4 @@
-package com.example.appfootballmatch.presentation.home
+package com.example.appfootballmatch.presentation.home.mvvm
 
 import androidx.compose.runtime.Stable
 

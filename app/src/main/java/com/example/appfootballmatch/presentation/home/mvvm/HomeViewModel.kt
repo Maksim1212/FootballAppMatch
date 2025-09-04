@@ -1,4 +1,4 @@
-package com.example.appfootballmatch.presentation.home
+package com.example.appfootballmatch.presentation.home.mvvm
 
 import android.util.Log
 import androidx.lifecycle.ViewModel

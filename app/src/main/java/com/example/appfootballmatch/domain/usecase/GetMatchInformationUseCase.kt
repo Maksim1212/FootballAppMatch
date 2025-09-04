@@ -13,7 +13,7 @@ class GetMatchInformationUseCase(
 
     operator fun invoke(): Flow<List<MatchInformationEntity>> {
         return footballRepository.getInformationOfMatch().map { response ->
-            response.matches?.mapNotNull { match ->
+            response.matches?.map { match ->
                 val home = match.homeTeam
                 val away = match.awayTeam
                 val dateTime = match.utcDate?.let { ZonedDateTime.parse(it) }

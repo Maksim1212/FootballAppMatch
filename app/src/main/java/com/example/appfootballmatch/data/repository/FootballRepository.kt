@@ -1,7 +1,5 @@
 package com.example.appfootballmatch.data.repository
 
-import android.os.Build
-import androidx.annotation.RequiresApi
 import com.example.appfootballmatch.data.model.MatchResponse
 import com.example.appfootballmatch.data.remote.FootballApi
 import kotlinx.coroutines.flow.Flow
@@ -13,7 +11,6 @@ class FootballRepository(
     private val footballApi: FootballApi
 ) {
 
-    @RequiresApi(Build.VERSION_CODES.O)
     fun getInformationOfMatch(): Flow<MatchResponse> = flow {
         val today = LocalDate.now()
         val formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd")
@@ -21,7 +18,7 @@ class FootballRepository(
         val to = today.plusDays(10).format(formatter)
 
         emit(
-            footballApi.getMatches(competitions = "PL", dateFrom = from, dateTo = to)
+            footballApi.getMatches(competitions = "FL1", dateFrom = from, dateTo = to)
         )
     }
 }

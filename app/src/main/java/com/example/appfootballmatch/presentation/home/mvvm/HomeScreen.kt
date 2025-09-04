@@ -1,4 +1,4 @@
-package com.example.appfootballmatch.presentation.home
+package com.example.appfootballmatch.presentation.home.mvvm
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -27,6 +27,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.CircularProgressIndicator
 import coil.compose.rememberAsyncImagePainter
 import androidx.compose.foundation.layout.*
+import androidx.compose.ui.tooling.preview.Preview
 
 @Composable
 fun HomeScreen(
@@ -60,7 +61,6 @@ fun HomeScreen(
         }
     }
 }
-
 
 @Composable
 fun HomeSuccess(
@@ -127,7 +127,7 @@ fun MatchTeam(team: String, imageUrl: String) {
 }
 
 @Composable
-@androidx.compose.ui.tooling.preview.Preview(showBackground = true)
+@Preview(showBackground = true)
 fun HomeSuccessPreview() {
     AppFootballMatchTheme {
         HomeSuccess(

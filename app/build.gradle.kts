@@ -24,6 +24,7 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         buildConfigField("String", "API_KEY", "\"${keysProperties["API_KEY"]}\"")
+        buildConfigField("String", "BASE_URL", "\"${keysProperties["BASE_URL"]}\"")
     }
 
     buildFeatures {
@@ -62,6 +63,9 @@ dependencies {
     // Retrofit
     implementation(libs.retrofit)
     implementation(libs.converter.gson)
+    implementation(libs.okhttp)
+    implementation(libs.okhttp3.logging.interceptor)
+    implementation(libs.retrofit2.kotlin.coroutines.adapter)
 
     // ViewModel
     implementation(libs.androidx.lifecycle.viewmodel.compose)
@@ -81,6 +85,6 @@ dependencies {
     // Koin for Jetpack Compose
     implementation(libs.koin.androidx.compose)
 
-    //Lifecycle
+    // Lifecycle
     implementation(libs.androidx.lifecycle.runtime.compose)
 }
