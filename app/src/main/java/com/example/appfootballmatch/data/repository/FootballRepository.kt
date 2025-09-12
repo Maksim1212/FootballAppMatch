@@ -18,7 +18,7 @@ class FootballRepository(
         val to = today.plusDays(10).format(formatter)
 
         emit(
-            footballApi.getMatches(competitions = "FL1", dateFrom = from, dateTo = to)
+            footballApi.getMatches(competitions = "PL", dateFrom = from, dateTo = to)
         )
     }
 }

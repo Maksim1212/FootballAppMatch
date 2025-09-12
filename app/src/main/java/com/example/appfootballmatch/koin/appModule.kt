@@ -4,6 +4,7 @@ import com.example.appfootballmatch.BuildConfig
 import com.example.appfootballmatch.data.remote.FootballApi
 import com.example.appfootballmatch.data.repository.FootballRepository
 import com.example.appfootballmatch.domain.usecase.GetMatchInformationUseCase
+import com.example.appfootballmatch.presentation.home.mvi.HomeStoreMVI
 import com.example.appfootballmatch.presentation.home.mvi.HomeViewModelMVI
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
@@ -54,4 +55,5 @@ val appModule = module {
 
     viewModel { HomeViewModelMVI(get()) }
 
+    single { HomeStoreMVI(matchInformationUseCase = get()) }
 }

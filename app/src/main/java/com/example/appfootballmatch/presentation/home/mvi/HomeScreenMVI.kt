@@ -33,7 +33,7 @@ fun HomeScreenMVI(viewModel: HomeViewModelMVI = koinViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
     LaunchedEffect(Unit) {
-        viewModel.handleIntent(HomeIntent.LoadMatches)
+        viewModel.dispatch(HomeIntent.LoadMatches)
     }
 
     when {
@@ -67,7 +67,10 @@ fun HomeSuccessMVI(
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        items(matches) { match ->
+        items(
+            items = matches,
+            key = { match -> match.date }
+        ) { match ->
             MatchCard(match = match)
         }
     }
@@ -112,6 +115,7 @@ fun HomeSuccessMVIPreview() {
                     time = "16:00"
                 )
             )
+
         )
     }
 }

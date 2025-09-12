@@ -87,4 +87,8 @@ dependencies {
 
     // Lifecycle
     implementation(libs.androidx.lifecycle.runtime.compose)
+
+    // Elmslie
+    implementation(libs.elmslie.core.v300)
+    implementation(libs.elmslie.android.v300)
 }
