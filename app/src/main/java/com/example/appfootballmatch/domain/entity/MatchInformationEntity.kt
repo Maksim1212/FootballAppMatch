@@ -1,9 +1,9 @@
-package com.example.appfootballmatch
+package com.example.appfootballmatch.domain.entity
 
-data class Match(
+data class MatchInformationEntity(
     val team1: String,
-    val team2: String,
     val image1: String,
+    val team2: String,
     val image2: String,
     val date: String,
     val time: String,
